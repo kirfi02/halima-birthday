@@ -33,6 +33,7 @@ let soundEnabled = true;
 let audioContext = null;
 let musicAudio = null;
 let typingIndex = 0;
+let lastTypingTime = 0;
 
 function createAudioContext() {
   if (!audioContext) {
@@ -60,18 +61,46 @@ function playClick() {
 }
 
 function playTyping() {
-  if (!soundEnabled || typingIndex++ % 5 !== 0) return;
+  if (!soundEnabled) return;
+  const now = performance.now();
+  if (now - lastTypingTime < 48) return;
+  lastTypingTime = now;
   const context = createAudioContext();
   if (!context) return;
+
+  const duration = .065;
+  const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) {
+    const time = i / context.sampleRate;
+    const attack = Math.min(1, time / .002);
+    const decay = Math.exp(-time * 55);
+    const noise = (Math.random() * 2 - 1) * .75;
+    const impact = Math.sin(2 * Math.PI * (260 + Math.random() * 80) * time) * .18;
+    samples[i] = (noise + impact) * attack * decay;
+  }
+
+  const noise = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const noiseGain = context.createGain();
+  noise.buffer = buffer;
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(1350 + Math.random() * 600, context.currentTime);
+  filter.Q.setValueAtTime(.9, context.currentTime);
+  noiseGain.gain.setValueAtTime(.24, context.currentTime);
+  noiseGain.gain.exponentialRampToValueAtTime(.001, context.currentTime + duration);
+  noise.connect(filter).connect(noiseGain).connect(context.destination);
+  noise.start();
+
   const oscillator = context.createOscillator();
   const gain = context.createGain();
-  oscillator.type = "triangle";
-  oscillator.frequency.setValueAtTime(1800, context.currentTime);
-  gain.gain.setValueAtTime(.018, context.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .018);
+  oscillator.type = "square";
+  oscillator.frequency.setValueAtTime(155 + Math.random() * 35, context.currentTime);
+  gain.gain.setValueAtTime(.055, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .038);
   oscillator.connect(gain).connect(context.destination);
   oscillator.start();
-  oscillator.stop(context.currentTime + .02);
+  oscillator.stop(context.currentTime + .04);
 }
 
 function startMusic() {
@@ -135,7 +164,12 @@ function startLetter() {
     }
     const character = letterText[letterIndex];
     letterCopy.textContent += character;
-    if (!character.match(/\s/)) playTyping();
+    if (!character.match(/\s/)) {
+      playTyping();
+      if ([",", ".", "—", "!"].includes(character)) {
+        setTimeout(playTyping, 82);
+      }
+    }
     letterIndex++;
   }, 44);
 }

@@ -162,13 +162,18 @@ class Experience:
     @staticmethod
     def _make_typing_sound() -> pygame.mixer.Sound:
         sample_rate = 22050
-        duration = 0.018
+        duration = 0.075
         samples = bytearray()
+        previous_noise = 0.0
         for index in range(int(sample_rate * duration)):
-            envelope = 1.0 - index / (sample_rate * duration)
-            transient = math.sin(2 * math.pi * 1800 * index / sample_rate)
-            tick = math.sin(2 * math.pi * 4200 * index / sample_rate) * 0.22
-            value = int(850 * envelope * (transient * 0.78 + tick))
+            time = index / sample_rate
+            envelope = min(1.0, time / 0.002) * math.exp(-time * 38)
+            white = random.uniform(-1.0, 1.0)
+            brown = previous_noise * 0.68 + white * 0.32
+            previous_noise = brown
+            impact = math.sin(2 * math.pi * random.randint(260, 340) * time)
+            metal = math.sin(2 * math.pi * 1320 * time) * 0.12
+            value = int(4200 * envelope * (brown * 0.48 + impact * 0.34 + metal))
             samples.extend(value.to_bytes(2, byteorder=sys.byteorder, signed=True))
         return pygame.mixer.Sound(buffer=bytes(samples))
 
@@ -186,8 +191,7 @@ class Experience:
             return
         self.typing_last_index = character_index
         self.typing_last_played = self.time
-        if character_index % 5 == 0:
-            self.typing_sound.play()
+        self.typing_sound.play()
 
     def notify(self, message: str) -> None:
         self.status_message = message
