@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b101d">
+  <meta name="description" content="A little birthday experience made for Halima Musa.">
+  <title>A Little Something for Halima</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <main class="experience" id="experience">
+    <header class="topbar">
+      <div class="brand">
+        <span>HALIMA</span>
+        <i></i>
+        <span>A LITTLE SOMETHING FOR YOU</span>
+      </div>
+      <button class="icon-button" id="fullscreen-button" type="button" aria-label="Toggle fullscreen">
+        <span class="fullscreen-icon" aria-hidden="true"></span>
+        <span class="desktop-label">Fullscreen</span>
+      </button>
+    </header>
+
+    <section class="scene is-active" data-scene="0" aria-label="Invitation">
+      <div class="invitation">
+        <p class="eyebrow">A SMALL PAUSE, JUST FOR YOU</p>
+        <h1>For Halima Musa</h1>
+        <div class="gold-rule"></div>
+        <p class="invitation-copy">Some people make ordinary days feel special. Today, I have something special for you.</p>
+        <p class="quiet-copy">Take your time. This moment is yours.</p>
+        <button class="primary-button" id="open-button" type="button">
+          <span>Open something special</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="1" aria-label="Personal welcome">
+      <div class="welcome-layout">
+        <figure class="portrait portrait-small">
+          <div class="portrait-frame">
+            <img src="halima_photo.webp" alt="Portrait of Halima Musa">
+          </div>
+        </figure>
+        <article class="welcome-copy">
+          <p class="eyebrow">A DAY TO CELEBRATE YOU</p>
+          <h2>Happy Birthday,<br><em>Halima Musa.</em></h2>
+          <p>I hope today gives a little of the warmth you give to the people around you. You are someone worth celebrating, and I am glad this day is yours.</p>
+          <p class="soft-line">May this new year of your life be gentle and bright.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="2" aria-label="Letter from the heart">
+      <article class="letter">
+        <p class="eyebrow">A LETTER, WRITTEN FOR YOU</p>
+        <h2>Dear Halima,</h2>
+        <div class="letter-rule"></div>
+        <div class="letter-copy" id="letter-copy" aria-live="polite"></div>
+        <p class="letter-signoff">With affection and a prayer for all the good ahead.</p>
+      </article>
+    </section>
+
+    <section class="scene" data-scene="3" aria-label="Little things that matter">
+      <div class="cards-heading">
+        <h2>Small words, with a lot of meaning</h2>
+        <p>Choose a card. Let it open at your own pace.</p>
+      </div>
+      <div class="cards-grid">
+        <button class="memory-card" type="button" data-card="0">
+          <span class="card-number">01</span>
+          <strong>A Little Appreciation</strong>
+          <small>SELECT TO REVEAL</small>
+          <p>Your presence matters more than you may realise. Thank you for being exactly who you are.</p>
+        </button>
+        <button class="memory-card" type="button" data-card="1">
+          <span class="card-number">02</span>
+          <strong>A Prayer for You</strong>
+          <small>SELECT TO REVEAL</small>
+          <p>May Allah protect you, bring peace to your heart, and fill the days ahead with goodness.</p>
+        </button>
+        <button class="memory-card" type="button" data-card="2">
+          <span class="card-number">03</span>
+          <strong>Something I Want You to Know</strong>
+          <small>SELECT TO REVEAL</small>
+          <p>You are valued, admired, and cared for. I hope you never have to wonder about that.</p>
+        </button>
+        <button class="memory-card" type="button" data-card="3">
+          <span class="card-number">04</span>
+          <strong>A Wish for Your Future</strong>
+          <small>SELECT TO REVEAL</small>
+          <p>May your next chapter bring meaningful joy, answered prayers, and room to become all you hope to be.</p>
+        </button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="4" aria-label="The memory of today">
+      <div class="memory-layout">
+        <figure class="portrait portrait-memory">
+          <div class="portrait-frame">
+            <img src="halima_photo.webp" alt="Portrait of Halima Musa">
+          </div>
+        </figure>
+        <article class="memory-copy">
+          <p class="eyebrow">THE MEMORY OF TODAY</p>
+          <h2>A portrait, a birthday,<br><em>and a moment worth celebrating.</em></h2>
+          <div class="gold-rule left"></div>
+          <p>No grand story needs to be added. Today is already special because it belongs to you.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="5" aria-label="Final surprise">
+      <div class="finale">
+        <p class="eyebrow">ONE LAST WISH</p>
+        <p class="final-wish">Of all the beautiful things this world has to offer, I hope life gives you countless reasons to smile.</p>
+        <h2 class="love-reveal">I LOVE YOU, HALIMA.</h2>
+        <p class="signature">With love, Ukasha Kirfi</p>
+      </div>
+    </section>
+
+    <footer class="journey-footer">
+      <div class="progress-wrap" aria-label="Journey progress">
+        <div class="progress-line" id="progress-line"></div>
+        <div class="progress-dots" id="progress-dots"></div>
+        <span class="scene-count" id="scene-count">01 / 06</span>
+      </div>
+      <div class="controls">
+        <button class="nav-button" id="previous-button" type="button">Back</button>
+        <button class="nav-button" id="music-button" type="button">Music: Off</button>
+        <button class="nav-button" id="sound-button" type="button">Sound: On</button>
+        <button class="nav-button" id="share-button" type="button">Share</button>
+        <button class="nav-button" id="replay-button" type="button">Replay</button>
+        <button class="nav-button primary-nav" id="next-button" type="button">Next &gt;</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="exit-modal" id="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exit-title" hidden>
+    <div class="exit-card">
+      <p class="eyebrow">A GENTLE GOODBYE</p>
+      <h2 id="exit-title">Thank you for sharing this moment.</h2>
+      <p>May your birthday be full of warmth.</p>
+      <div class="exit-actions">
+        <button type="button" id="keep-going">Keep going</button>
+        <button type="button" id="exit-replay" class="gold-button">Replay</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
