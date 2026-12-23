@@ -63,44 +63,44 @@ function playClick() {
 function playTyping() {
   if (!soundEnabled) return;
   const now = performance.now();
-  if (now - lastTypingTime < 48) return;
+  if (now - lastTypingTime < 62) return;
   lastTypingTime = now;
   const context = createAudioContext();
   if (!context) return;
 
-  const duration = .065;
+  const duration = .032;
   const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
   const samples = buffer.getChannelData(0);
   for (let i = 0; i < samples.length; i++) {
     const time = i / context.sampleRate;
-    const attack = Math.min(1, time / .002);
-    const decay = Math.exp(-time * 55);
-    const noise = (Math.random() * 2 - 1) * .75;
-    const impact = Math.sin(2 * Math.PI * (260 + Math.random() * 80) * time) * .18;
-    samples[i] = (noise + impact) * attack * decay;
+    const attack = Math.min(1, time / .0008);
+    const decay = Math.exp(-time * 92);
+    const softNoise = (Math.random() * 2 - 1) * .09;
+    const softTap = Math.sin(2 * Math.PI * (720 + Math.random() * 180) * time) * .16;
+    samples[i] = (softNoise + softTap) * attack * decay;
   }
 
   const noise = context.createBufferSource();
   const filter = context.createBiquadFilter();
   const noiseGain = context.createGain();
   noise.buffer = buffer;
-  filter.type = "bandpass";
-  filter.frequency.setValueAtTime(1350 + Math.random() * 600, context.currentTime);
-  filter.Q.setValueAtTime(.9, context.currentTime);
-  noiseGain.gain.setValueAtTime(.24, context.currentTime);
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(1800, context.currentTime);
+  filter.Q.setValueAtTime(.7, context.currentTime);
+  noiseGain.gain.setValueAtTime(.075, context.currentTime);
   noiseGain.gain.exponentialRampToValueAtTime(.001, context.currentTime + duration);
   noise.connect(filter).connect(noiseGain).connect(context.destination);
   noise.start();
 
   const oscillator = context.createOscillator();
   const gain = context.createGain();
-  oscillator.type = "square";
-  oscillator.frequency.setValueAtTime(155 + Math.random() * 35, context.currentTime);
-  gain.gain.setValueAtTime(.055, context.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .038);
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(340 + Math.random() * 24, context.currentTime);
+  gain.gain.setValueAtTime(.018, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .028);
   oscillator.connect(gain).connect(context.destination);
   oscillator.start();
-  oscillator.stop(context.currentTime + .04);
+  oscillator.stop(context.currentTime + .03);
 }
 
 function startMusic() {
@@ -166,12 +166,9 @@ function startLetter() {
     letterCopy.textContent += character;
     if (!character.match(/\s/)) {
       playTyping();
-      if ([",", ".", "—", "!"].includes(character)) {
-        setTimeout(playTyping, 82);
-      }
     }
     letterIndex++;
-  }, 44);
+  }, 54);
 }
 
 function goToScene(index) {

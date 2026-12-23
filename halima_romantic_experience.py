@@ -162,18 +162,17 @@ class Experience:
     @staticmethod
     def _make_typing_sound() -> pygame.mixer.Sound:
         sample_rate = 22050
-        duration = 0.075
+        duration = 0.032
         samples = bytearray()
         previous_noise = 0.0
         for index in range(int(sample_rate * duration)):
             time = index / sample_rate
-            envelope = min(1.0, time / 0.002) * math.exp(-time * 38)
-            white = random.uniform(-1.0, 1.0)
-            brown = previous_noise * 0.68 + white * 0.32
+            envelope = min(1.0, time / 0.0008) * math.exp(-time * 92)
+            white = random.uniform(-1.0, 1.0) * 0.09
+            brown = previous_noise * 0.72 + white * 0.28
             previous_noise = brown
-            impact = math.sin(2 * math.pi * random.randint(260, 340) * time)
-            metal = math.sin(2 * math.pi * 1320 * time) * 0.12
-            value = int(4200 * envelope * (brown * 0.48 + impact * 0.34 + metal))
+            soft_tap = math.sin(2 * math.pi * random.randint(720, 900) * time) * 0.16
+            value = int(1500 * envelope * (brown + soft_tap))
             samples.extend(value.to_bytes(2, byteorder=sys.byteorder, signed=True))
         return pygame.mixer.Sound(buffer=bytes(samples))
 
